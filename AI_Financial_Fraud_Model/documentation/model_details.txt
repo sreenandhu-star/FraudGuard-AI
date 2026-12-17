@@ -1,0 +1,52 @@
+
+PROJECT: AI-Based Early Detection of Financial Fraud
+
+MODEL TYPE:
+Artificial Neural Network
+
+ALGORITHM:
+Multi-Layer Perceptron (MLP)
+
+DATASET:
+Credit Card Fraud Detection Dataset
+
+INPUT FEATURES:
+Time, V1-V28, Amount
+
+TARGET:
+Class
+
+CLASSIFICATION:
+0 - Legitimate Transaction
+1 - Fraudulent Transaction
+
+HIDDEN LAYERS:
+64 Neurons
+32 Neurons
+
+ACTIVATION:
+ReLU
+
+OPTIMIZER:
+Adam
+
+OUTPUT:
+Fraud Prediction and Fraud Probability
+
+PREPROCESSING:
+StandardScaler
+
+IMBALANCE HANDLING:
+Random Oversampling
+
+MODEL FORMAT:
+Pickle (.pkl)
+
+BACKEND:
+Python Flask
+
+FRONTEND:
+HTML, CSS, JavaScript
+
+TRAINING ENVIRONMENT:
+Google Colab

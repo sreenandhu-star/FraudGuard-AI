@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Risk Rules &amp; Thresholds — FraudGuard AI{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <h1>Risk Rules &amp; Thresholds</h1>
+  <p>Understand how probability bands and anomaly checks classify transactions, and preview threshold sensitivity on your saved records.</p>
+  <div class="cta" style="margin-top:18px">
+    <a href="/prediction" class="btn-primary">Check Transaction</a>
+    <a href="/alerts" class="btn-ghost">Open Alerts Queue</a>
+  </div>
+</section>
+
+<div class="grid-3" style="margin-bottom: 24px;">
+  <div class="card" style="border-top: 4px solid var(--success);">
+    <div class="icon-box icon-emerald">&#10004;</div>
+    <h3 class="card-title">LOW Risk (&lt; 30%) &mdash; Legitimate</h3>
+    <p class="muted" style="font-size:.9rem;margin-bottom:0;">
+      Transactions with fraud probability below <strong>30%</strong> match normal learned patterns and are cleared as <strong>Legitimate</strong>.
+    </p>
+  </div>
+
+  <div class="card" style="border-top: 4px solid var(--warning);">
+    <div class="icon-box icon-amber">&#9888;</div>
+    <h3 class="card-title">MEDIUM Risk (30% &ndash; 70%) &mdash; Suspicious</h3>
+    <p class="muted" style="font-size:.9rem;margin-bottom:0;">
+      Borderline transactions between <strong>30% and 70%</strong> are queued in <strong>Alerts</strong> as <strong>Suspicious</strong> for verification.
+    </p>
+  </div>
+
+  <div class="card" style="border-top: 4px solid var(--danger);">
+    <div class="icon-box icon-rose">&#128721;</div>
+    <h3 class="card-title">HIGH Risk (&ge; 70%) &mdash; Fraudulent</h3>
+    <p class="muted" style="font-size:.9rem;margin-bottom:0;">
+      Transactions at or above <strong>70%</strong> carry strong fraud indicators and require immediate analyst review before approval.
+    </p>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2 class="card-title">Behavioral Anomaly Signals Checked</h2>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="result-metric-box">
+        <strong>1. Unusually High Amount</strong>
+        <p class="muted" style="margin:4px 0 0;font-size:.86rem;">Flags amounts with a z-score &ge; 2.5 vs. the training distribution or &gt; 3&times; your personal historical average.</p>
+      </div>
+      <div class="result-metric-box">
+        <strong>2. Rapid Screening Frequency</strong>
+        <p class="muted" style="margin:4px 0 0;font-size:.86rem;">Detects bursts of 3 or more transaction checks submitted within a 5-minute window.</p>
+      </div>
+      <div class="result-metric-box">
+        <strong>3. Unusual PCA Feature Patterns</strong>
+        <p class="muted" style="margin:4px 0 0;font-size:.86rem;">Highlights anonymized components (V1&ndash;V28) deviating by |z| &ge; 3.0 standard deviations from normal.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Threshold Sensitivity Preview (Live DB)</h2>
+    <p class="muted" style="font-size:.88rem;margin-bottom:14px;">
+      Preview how changing the probability cutoff affects flagged counts across your stored transactions (read-only simulation).
+    </p>
+    <div class="filter-chips" id="threshChips">
+      <button type="button" class="chip-btn" data-cut="0">10%+ Flagged</button>
+      <button type="button" class="chip-btn active" data-cut="2">30%+ (Suspicious &amp; High)</button>
+      <button type="button" class="chip-btn" data-cut="3">70%+ (High Risk Only)</button>
+      <button type="button" class="chip-btn" data-cut="4">90%+ (Critical Only)</button>
+    </div>
+    <div id="threshSummary" class="result-metric-box" style="margin-top:12px;">
+      <span class="muted">Loading live distribution...</span>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const summaryBox = document.getElementById("threshSummary");
+  try {
+    const stats = await apiFetch("/api/analytics/stats");
+    const values = stats.prob_dist.values || [0, 0, 0, 0, 0];
+    const total = stats.live.total || 0;
+
+    function renderCutoff(idx) {
+      const flagged = values.slice(idx).reduce((a, b) => a + b, 0);
+      const pct = total ? ((flagged / total) * 100).toFixed(2) : "0.00";
+      summaryBox.innerHTML = `
+        <div style="font-size:.8rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;">Simulated Flagged Volume</div>
+        <div style="font-size:1.7rem;font-weight:800;margin:6px 0;color:var(--accent);">${flagged.toLocaleString()} / ${total.toLocaleString()}</div>
+        <div class="muted" style="font-size:.88rem;">${pct}% of your screened transactions fall into this threshold range.</div>
+      `;
+    }
+
+    document.querySelectorAll("#threshChips .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#threshChips .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCutoff(parseInt(btn.getAttribute("data-cut"), 10));
+      });
+    });
+
+    renderCutoff(2);
+  } catch (err) {
+    summaryBox.textContent = err.message;
+  }
+});
+</script>
+{% endblock %}

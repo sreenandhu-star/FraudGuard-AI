@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}History — FraudGuard AI{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <h1>Transaction History</h1>
+  <p>Click any Transaction ID to inspect its full scoring breakdown, feature attribution, and case review status.</p>
+  <div class="cta" style="margin-top:18px">
+    <a href="/prediction" class="btn-primary btn-sm">+ Check Transaction</a>
+    <button type="button" class="btn-secondary btn-sm" id="exportCsvBtn">Export Filtered CSV</button>
+  </div>
+</section>
+
+<div class="card">
+  <div class="filter-chips" id="historyQuickChips">
+    <button type="button" class="chip-btn active" data-risk="">All Transactions</button>
+    <button type="button" class="chip-btn" data-risk="HIGH">High Risk (Fraudulent)</button>
+    <button type="button" class="chip-btn" data-risk="MEDIUM">Medium Risk (Suspicious)</button>
+    <button type="button" class="chip-btn" data-risk="LOW">Low Risk (Legitimate)</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" id="searchInput" class="input" placeholder="Search TXN ID..." />
+    <select id="riskFilter">
+      <option value="">All Risks</option>
+      <option value="LOW">LOW</option>
+      <option value="MEDIUM">MEDIUM</option>
+      <option value="HIGH">HIGH</option>
+    </select>
+    <select id="predFilter">
+      <option value="">All Predictions</option>
+      <option value="1">Fraudulent (1)</option>
+      <option value="0">Legitimate (0)</option>
+    </select>
+    <button type="button" class="btn-primary" id="applyFilterBtn">Search / Filter</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Transaction ID</th>
+          <th>Amount ($)</th>
+          <th>Status</th>
+          <th>Probability</th>
+          <th>Risk</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody">
+        <tr><td colspan="7" class="muted">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination">
+    <button type="button" class="btn-ghost btn-sm" id="prevPageBtn">Prev</button>
+    <span id="pageInfo" class="muted" style="font-size: 0.85rem;">Page 1</span>
+    <button type="button" class="btn-ghost btn-sm" id="nextPageBtn">Next</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/history.js"></script>
+{% endblock %}

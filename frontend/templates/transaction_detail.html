@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}Transaction Detail — FraudGuard AI{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <h1>Transaction Analysis</h1>
+  <p>Detailed scoring breakdown, feature attribution, and case review record for <strong>{{ transaction_id }}</strong>.</p>
+  <div class="cta" style="margin-top:16px">
+    <a href="/history" class="btn-ghost btn-sm">Back to History</a>
+    <a href="/alerts" class="btn-ghost btn-sm">Back to Alerts</a>
+  </div>
+</section>
+
+<div id="detailAlert" class="alert hidden"></div>
+<div id="detailBanner" class="result-banner hidden" style="margin-bottom: 24px;"></div>
+
+<div class="grid-2" style="margin-bottom: 24px;">
+  <div class="card">
+    <h2 class="card-title">Analyst Case Review</h2>
+    <form id="reviewForm">
+      <div class="form-group">
+        <label for="revStatus">Review Decision</label>
+        <select id="revStatus" class="input">
+          <option value="pending">Pending Review</option>
+          <option value="confirmed_fraud">Confirmed Fraud</option>
+          <option value="false_positive">Cleared (False Positive)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="revNotes">Analyst Notes</label>
+        <textarea id="revNotes" rows="3" class="input" placeholder="Record verification notes or customer confirmation..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Save Review</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Top Influencing Features</h2>
+    <div id="detailFactors" class="muted">Loading feature drivers...</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">Recorded Feature Values (30 Inputs)</h2>
+  <div id="detailFeatures" class="features-grid">
+    <p class="muted">Loading features...</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const txnId = "{{ transaction_id }}";
+  const alertBox = document.getElementById("detailAlert");
+  const showMsg = (msg, ok = true) => {
+    alertBox.textContent = msg;
+    alertBox.className = "alert " + (ok ? "alert-success" : "alert-error");
+  };
+
+  try {
+    const res = await apiFetch(`/api/history/${encodeURIComponent(txnId)}`);
+    const t = res.transaction;
+    const s = t.summary || {};
+    const riskClass = t.risk_level === "HIGH" ? "result-high" : t.risk_level === "MEDIUM" ? "result-medium" : "result-low";
+
+    const banner = document.getElementById("detailBanner");
+    banner.className = `result-banner ${riskClass}`;
+    banner.innerHTML = `
+      <div class="result-header">
+        <div>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap">
+            ${predBadge(t.prediction, t.risk_level)}
+            ${riskBadge(t.risk_level)}
+            <span class="muted" style="font-size:.82rem;">${escapeHtml(t.created_at.replace("T", " ").slice(0, 19))} UTC</span>
+          </div>
+          <h2 style="font-size:1.3rem;margin-bottom:4px;">${escapeHtml(s.headline || t.status_label)}</h2>
+          <p style="margin:0;">${escapeHtml(s.explanation || "")}</p>
+        </div>
+      </div>
+      <div class="result-metrics">
+        <div class="result-metric-box">
+          <div class="muted" style="font-size:.75rem;">AMOUNT</div>
+          <div style="font-size:1.2rem;font-weight:800;">$${Number(t.transaction_amount).toFixed(2)}</div>
+        </div>
+        <div class="result-metric-box">
+          <div class="muted" style="font-size:.75rem;">FRAUD PROBABILITY</div>
+          <div style="font-size:1.2rem;font-weight:800;">${t.fraud_probability_pct}%</div>
+        </div>
+        <div class="result-metric-box">
+          <div class="muted" style="font-size:.75rem;">MODEL CONFIDENCE</div>
+          <div style="font-size:1.2rem;font-weight:800;">${t.confidence_pct}%</div>
+        </div>
+      </div>
+    `;
+    banner.classList.remove("hidden");
+
+    const factorsBox = document.getElementById("detailFactors");
+    factorsBox.innerHTML = t.factors && t.factors.length
+      ? `<div class="factor-list">
+          ${t.factors.map(f => `<div class="factor-item">
+            <div style="display:flex;justify-content:space-between;font-weight:700;">
+              <span>${escapeHtml(f.feature)} = ${f.value}</span>
+              <span style="color:${f.impact_pct >= 0 ? 'var(--danger)' : 'var(--success)'}">
+                ${f.impact_pct >= 0 ? '+' : ''}${f.impact_pct}%
+              </span>
+            </div>
+            <div class="muted" style="font-size:.78rem;">Mean: ${f.baseline_mean} (${escapeHtml(f.direction)})</div>
+          </div>`).join("")}
+        </div>`
+      : `<p class="muted">Local feature attribution is unavailable (no stored input vector or model not loaded).</p>`;
+
+    const featGrid = document.getElementById("detailFeatures");
+    const entries = Object.entries(t.features || {});
+    featGrid.innerHTML = entries.length
+      ? entries.map(([k, v]) => `<div class="result-metric-box" style="padding:10px 12px;">
+          <div class="muted" style="font-size:.72rem;">${escapeHtml(k)}</div>
+          <div style="font-weight:700;font-size:.9rem;">${escapeHtml(v)}</div>
+        </div>`).join("")
+      : `<p class="muted">No raw feature snapshot stored for this record.</p>`;
+
+    if (t.review) {
+      document.getElementById("revStatus").value = t.review.review_status || "pending";
+      document.getElementById("revNotes").value = t.review.notes || "";
+    }
+  } catch (err) {
+    showMsg(err.message, false);
+  }
+
+  document.getElementById("reviewForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const res = await apiFetch(`/api/alerts/${encodeURIComponent(txnId)}/review`, {
+        method: "PUT",
+        body: JSON.stringify({
+          review_status: document.getElementById("revStatus").value,
+          notes: document.getElementById("revNotes").value,
+        }),
+      });
+      showMsg(res.message, true);
+    } catch (err) {
+      showMsg(err.message, false);
+    }
+  });
+});
+</script>
+{% endblock %}

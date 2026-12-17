@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Profile — FraudGuard AI{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <h1>Profile &amp; Settings</h1>
+  <p>Manage your account details and password.</p>
+</section>
+
+<div id="profileAlert" class="alert hidden"></div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2 class="card-title">Profile Information</h2>
+    <form id="profileForm">
+      <div class="form-group">
+        <label for="profName">Full Name</label>
+        <input id="profName" class="input" type="text" required minlength="2" />
+      </div>
+      <div class="form-group">
+        <label for="profEmail">Email</label>
+        <input id="profEmail" class="input" type="email" disabled />
+      </div>
+      <div class="form-group">
+        <label for="profRole">Role</label>
+        <input id="profRole" class="input" type="text" disabled />
+      </div>
+      <button type="submit" class="btn-primary">Save Name</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Change Password</h2>
+    <form id="passwordForm">
+      <div class="form-group">
+        <label for="curPw">Current Password</label>
+        <input id="curPw" class="input" type="password" required />
+      </div>
+      <div class="form-group">
+        <label for="newPw">New Password</label>
+        <input id="newPw" class="input" type="password" required minlength="8" />
+      </div>
+      <div class="form-group">
+        <label for="confPw">Confirm New Password</label>
+        <input id="confPw" class="input" type="password" required minlength="8" />
+      </div>
+      <button type="submit" class="btn-primary">Update Password</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const alertBox = document.getElementById("profileAlert");
+  const showMsg = (msg, ok) => {
+    alertBox.textContent = msg;
+    alertBox.className = "alert " + (ok ? "alert-success" : "alert-error");
+  };
+
+  try {
+    const data = await apiFetch("/api/profile");
+    document.getElementById("profName").value = data.user.full_name;
+    document.getElementById("profEmail").value = data.user.email;
+    document.getElementById("profRole").value = data.user.role;
+  } catch (e) {
+    showMsg(e.message, false);
+  }
+
+  document.getElementById("profileForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const res = await apiFetch("/api/profile", {
+        method: "PUT",
+        body: JSON.stringify({ full_name: document.getElementById("profName").value }),
+      });
+      showMsg(res.message, true);
+    } catch (err) {
+      showMsg(err.message, false);
+    }
+  });
+
+  document.getElementById("passwordForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const res = await apiFetch("/api/profile/password", {
+        method: "PUT",
+        body: JSON.stringify({
+          current_password: document.getElementById("curPw").value,
+          new_password: document.getElementById("newPw").value,
+          confirm_password: document.getElementById("confPw").value,
+        }),
+      });
+      showMsg(res.message, true);
+      e.target.reset();
+    } catch (err) {
+      showMsg(err.message, false);
+    }
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — FraudGuard AI{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <h1>Admin Panel</h1>
+  <p>System-wide fraud metrics, model status, and user management.</p>
+</section>
+
+<div id="adminAlert" class="alert hidden"></div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Users</div>
+    <div class="kpi-value" id="admUsers">-</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Total Transactions</div>
+    <div class="kpi-value" id="admTx">-</div>
+  </div>
+  <div class="kpi-card kpi-fraud">
+    <div class="kpi-label">Global Fraud Rate</div>
+    <div class="kpi-value" id="admRate">-</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">ML Model</div>
+    <div class="kpi-value" id="admModel" style="font-size: 1.05rem;">-</div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom: 24px;">
+  <h2 class="card-title">User Management</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Predictions</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="adminUsersBody">
+        <tr><td colspan="6" class="muted">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">Recent System Transactions</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>TXN ID</th><th>User</th><th>Amount</th><th>Prediction</th><th>Risk</th><th>Created</th></tr>
+      </thead>
+      <tbody id="adminTxBody">
+        <tr><td colspan="6" class="muted">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/admin.js"></script>
+{% endblock %}

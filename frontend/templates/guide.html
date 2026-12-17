@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}User Guide — FraudGuard AI{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <h1>Quick Start User Guide</h1>
+  <p>Everything you need to screen transactions, investigate alerts, and export reports in just a few clicks.</p>
+</section>
+
+<div class="grid-3" style="margin-bottom: 24px;">
+  <div class="card">
+    <div class="icon-box icon-indigo">1</div>
+    <h3 class="card-title">Check a Single Transaction</h3>
+    <p class="muted" style="font-size:.9rem;">Enter Amount, Time, and V1&ndash;V28 (or click Fill Example Values), then click <strong>ANALYZE TRANSACTION</strong> to see instant Green/Orange/Red scoring and top drivers.</p>
+    <a href="/prediction" class="btn-primary btn-sm">Open Check Transaction</a>
+  </div>
+
+  <div class="card">
+    <div class="icon-box icon-cyan">2</div>
+    <h3 class="card-title">Screen CSV Files in Bulk</h3>
+    <p class="muted" style="font-size:.9rem;">Download the 30-column CSV template, upload your file on Batch CSV, preview predictions, and download the scored output CSV.</p>
+    <a href="/batch" class="btn-secondary btn-sm">Open Batch CSV</a>
+  </div>
+
+  <div class="card">
+    <div class="icon-box icon-rose">3</div>
+    <h3 class="card-title">Review Fraud Alerts</h3>
+    <p class="muted" style="font-size:.9rem;">Filter HIGH and MEDIUM risk alerts, click any Transaction ID for full feature attribution, and mark cases as Confirmed Fraud or Cleared.</p>
+    <a href="/alerts" class="btn-danger btn-sm">Open Alerts Queue</a>
+  </div>
+
+  <div class="card">
+    <div class="icon-box icon-emerald">4</div>
+    <h3 class="card-title">Explore History &amp; Export</h3>
+    <p class="muted" style="font-size:.9rem;">Search past checks by Transaction ID, filter by risk level with 1-click chips, inspect individual records, or export filtered CSVs.</p>
+    <a href="/history" class="btn-success btn-sm">Open History</a>
+  </div>
+
+  <div class="card">
+    <div class="icon-box icon-violet">5</div>
+    <h3 class="card-title">Inspect Model &amp; Live Analytics</h3>
+    <p class="muted" style="font-size:.9rem;">Track daily volumes, probability distributions, saved Colab ROC/PR curves, classification metrics, and top 10 feature importances.</p>
+    <a href="/analytics" class="btn-ghost btn-sm">Open Analytics</a>
+  </div>
+
+  <div class="card">
+    <div class="icon-box icon-amber">6</div>
+    <h3 class="card-title">Generate PDF / CSV Reports</h3>
+    <p class="muted" style="font-size:.9rem;">Create formatted audit PDFs or CSV summaries for the last 7, 30, or 90 days (or all time) and download them anytime.</p>
+    <a href="/reports" class="btn-warning btn-sm">Open Reports</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Analytics — FraudGuard AI{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <h1>Fraud Analytics</h1>
+  <p>Live prediction trends, saved model evaluation metrics, feature importance, and diagnostic plots.</p>
+</section>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Screened Volume</div>
+    <div class="kpi-value" id="anaTotal">-</div>
+  </div>
+  <div class="kpi-card kpi-fraud">
+    <div class="kpi-label">Fraud Cases</div>
+    <div class="kpi-value" id="anaFraud" style="color: var(--danger);">-</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Total Amount</div>
+    <div class="kpi-value" id="anaAmount">-</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Flagged Amount</div>
+    <div class="kpi-value" id="anaFraudAmount" style="color: var(--warning);">-</div>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-bottom: 20px;">
+  <div class="card">
+    <h2 class="card-title">Daily Screening Trend</h2>
+    <div class="chart-box"><canvas id="dailyChart"></canvas></div>
+  </div>
+  <div class="card">
+    <h2 class="card-title">Risk Level Breakdown</h2>
+    <div class="chart-box"><canvas id="riskChart"></canvas></div>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-bottom: 20px;">
+  <div class="card">
+    <h2 class="card-title">Amount Distribution ($)</h2>
+    <div class="chart-box"><canvas id="amountChart"></canvas></div>
+  </div>
+  <div class="card">
+    <h2 class="card-title">Fraud Probability Buckets</h2>
+    <div class="chart-box"><canvas id="probChart"></canvas></div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom: 20px;">
+  <h2 class="card-title" id="evalModelHeading">Saved Model Evaluation Metrics</h2>
+  <div id="modelMetricsBox" class="muted">Loading...</div>
+</div>
+
+<div class="grid-2" style="margin-bottom: 20px;">
+  <div class="card">
+    <h2 class="card-title">Classification Report</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class / Avg</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Support</th></tr>
+        </thead>
+        <tbody id="classReportBody">
+          <tr><td colspan="5" class="muted">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Top 10 Feature Importances</h2>
+    <div class="chart-box"><canvas id="featureChart"></canvas></div>
+  </div>
+</div>
+
+<div class="card" id="plotsCard">
+  <h2 class="card-title">Model Diagnostic Visualizations</h2>
+  <div id="evalPlotsGrid" class="grid-2"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/analytics.js"></script>
+{% endblock %}

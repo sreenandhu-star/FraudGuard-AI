@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Sign In — FraudGuard AI{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <h2>Welcome Back</h2>
+  <p class="sub">Sign in to access your fraud detection dashboard.</p>
+  <div id="authAlert" class="alert error hidden"></div>
+
+  <form id="loginForm">
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" required autocomplete="email" placeholder="you@example.com" />
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" required autocomplete="current-password" placeholder="Enter password" />
+      <label style="margin-top:10px;display:flex;align-items:center;gap:8px;
+        text-transform:none;letter-spacing:0;font-weight:500;
+        color:var(--text-muted);font-size:.82rem;cursor:pointer">
+        <input type="checkbox" onclick="togglePw()" style="width:auto" /> Show password
+      </label>
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:6px" type="submit">Sign In</button>
+  </form>
+
+  <p style="text-align:center;color:var(--text-muted);margin-top:20px;font-size:.88rem">
+    No account? <a href="/register">Create one</a>
+  </p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

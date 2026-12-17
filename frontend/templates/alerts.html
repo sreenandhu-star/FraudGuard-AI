@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Alerts &amp; Case Review — FraudGuard AI{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <h1>Fraud Alerts &amp; Case Review</h1>
+  <p>Inspect high-risk and suspicious transactions, record analyst decisions, and track cleared false positives.</p>
+</section>
+
+<div id="alertsMsg" class="alert hidden"></div>
+
+<div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr);">
+  <div class="kpi-card kpi-fraud">
+    <div class="kpi-label">High-Risk Alerts</div>
+    <div class="kpi-value" id="alHigh" style="color: var(--danger);">-</div>
+  </div>
+  <div class="kpi-card kpi-suspicious">
+    <div class="kpi-label">Suspicious Alerts</div>
+    <div class="kpi-value" id="alMedium" style="color: var(--warning);">-</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Pending Review</div>
+    <div class="kpi-value" id="alPending">-</div>
+  </div>
+  <div class="kpi-card kpi-legit">
+    <div class="kpi-label">Confirmed / Cleared</div>
+    <div class="kpi-value" id="alReviewed" style="font-size:1.55rem;">-</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="filter-chips" id="alertQuickChips">
+    <button type="button" class="chip-btn active" data-risk="" data-rev="">All Alerts</button>
+    <button type="button" class="chip-btn" data-risk="" data-rev="pending">Pending Review</button>
+    <button type="button" class="chip-btn" data-risk="HIGH" data-rev="">High Risk Only</button>
+    <button type="button" class="chip-btn" data-risk="MEDIUM" data-rev="">Suspicious Only</button>
+    <button type="button" class="chip-btn" data-risk="" data-rev="confirmed_fraud">Confirmed Fraud</button>
+    <button type="button" class="chip-btn" data-risk="" data-rev="false_positive">Cleared</button>
+  </div>
+
+  <div class="toolbar">
+    <select id="alRiskFilter">
+      <option value="">High + Medium Risk</option>
+      <option value="HIGH">HIGH Only (Fraudulent)</option>
+      <option value="MEDIUM">MEDIUM Only (Suspicious)</option>
+    </select>
+    <select id="alStatusFilter">
+      <option value="">All Review States</option>
+      <option value="pending">Pending Review</option>
+      <option value="confirmed_fraud">Confirmed Fraud</option>
+      <option value="false_positive">Cleared (False Positive)</option>
+    </select>
+    <button type="button" class="btn-primary" id="alApplyBtn">Filter</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Transaction ID</th>
+          <th>Amount ($)</th>
+          <th>Status</th>
+          <th>Probability</th>
+          <th>Risk</th>
+          <th>Review Decision</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="alertsQueueBody">
+        <tr><td colspan="7" class="muted">Loading alerts...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination">
+    <button type="button" class="btn-ghost btn-sm" id="alPrevBtn">Prev</button>
+    <span id="alPageInfo" class="muted" style="font-size:.85rem;">Page 1</span>
+    <button type="button" class="btn-ghost btn-sm" id="alNextBtn">Next</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/alerts.js"></script>
+{% endblock %}

@@ -1,0 +1,8 @@
+{
+    "Model": "Multi-Layer Perceptron Neural Network",
+    "Accuracy": 0.9981718464351006,
+    "Precision": 0.68,
+    "Recall": 1.0,
+    "F1_Score": 0.8095238095238095,
+    "ROC_AUC": 0.999932526348461
+}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}FraudGuard AI — Real-Time Fraud Detection{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="hero-badge">AI Financial Fraud Intelligence</div>
+  <h1>AI-Based Early Detection<br>of Financial Fraud</h1>
+  <p>
+    Real-time fraud scoring powered by your trained scikit-learn neural network.
+    Analyze single transactions or CSV batches, review alerts, inspect risk drivers,
+    and export audit-ready PDF &amp; CSV reports in seconds.
+  </p>
+  <div class="cta">
+    {% if session.get('user_id') %}
+      <a class="btn-primary" href="/prediction">&#9889; Check Transaction</a>
+      <a class="btn-secondary" href="/batch">Batch CSV Screening</a>
+      <a class="btn-ghost" href="/dashboard">Open Dashboard</a>
+    {% else %}
+      <a class="btn-primary" href="/register">Get Started Free</a>
+      <a class="btn-ghost" href="/login">Sign In</a>
+      <a class="btn-ghost" href="/guide">Quick Guide</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="grid grid-3" style="margin-bottom:32px">
+  <div class="card">
+    <div class="icon-box icon-indigo">&#129504;</div>
+    <h3 style="font-size:1.05rem;margin-bottom:8px">Trained Neural Network</h3>
+    <p style="font-size:.92rem">Loads your saved MLPClassifier and fitted StandardScaler together, enforcing exact 30-feature validation without data leakage.</p>
+  </div>
+  <div class="card">
+    <div class="icon-box icon-cyan">&#9889;</div>
+    <h3 style="font-size:1.05rem;margin-bottom:8px">3-Tier Scoring &amp; Drivers</h3>
+    <p style="font-size:.92rem">Instant Green / Orange / Red risk tiers with model confidence, anomaly checks, and top 5 influencing features per check.</p>
+  </div>
+  <div class="card">
+    <div class="icon-box icon-emerald">&#128202;</div>
+    <h3 style="font-size:1.05rem;margin-bottom:8px">Alerts, Analytics &amp; Reports</h3>
+    <p style="font-size:.92rem">Dedicated fraud alert review queue, Chart.js dashboards, saved ROC/PR plots, and downloadable ReportLab PDF / CSV exports.</p>
+  </div>
+</section>
+
+<section class="card" style="margin-bottom:32px">
+  <h2>How It Works</h2>
+  <div class="grid grid-4" style="margin-top:20px">
+    <div>
+      <div style="font-size:2rem;font-weight:900;color:#FACC15">01</div>
+      <h4 style="font-size:.95rem;margin:8px 0 6px;color:#FFFFFF">Input Features</h4>
+      <p style="font-size:.88rem">Provide the 30 model features &mdash; Time, V1&ndash;V28 PCA components, and Amount.</p>
+    </div>
+    <div>
+      <div style="font-size:2rem;font-weight:900;color:#FFFFFF">02</div>
+      <h4 style="font-size:.95rem;margin:8px 0 6px;color:#FFFFFF">Scale &amp; Predict</h4>
+      <p style="font-size:.88rem">The saved scaler transforms inputs before your classifier outputs class and probability.</p>
+    </div>
+    <div>
+      <div style="font-size:2rem;font-weight:900;color:#FACC15">03</div>
+      <h4 style="font-size:.95rem;margin:8px 0 6px;color:#FFFFFF">Risk Tier &amp; Explain</h4>
+      <p style="font-size:.88rem">Scores map into Legitimate, Suspicious, or Fraudulent with top contributing factors.</p>
+    </div>
+    <div>
+      <div style="font-size:2rem;font-weight:900;color:#FFFFFF">04</div>
+      <h4 style="font-size:.95rem;margin:8px 0 6px;color:#FFFFFF">Review &amp; Export</h4>
+      <p style="font-size:.88rem">Review flagged alerts, explore history, and export audit PDF or CSV reports.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Technology Stack</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+    {% for tech in ['Python','Flask','SQLAlchemy','SQLite','Scikit-learn','NumPy','Pandas','Chart.js','ReportLab','Joblib'] %}
+      <span style="display:inline-block;padding:6px 14px;border-radius:999px;
+        background:rgba(250, 204, 21, 0.14);color:#FACC15;
+        font-size:.8rem;font-weight:600;border:1px solid rgba(250, 204, 21, 0.32)">{{ tech }}</span>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

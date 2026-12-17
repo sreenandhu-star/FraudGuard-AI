@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Batch CSV Screening — FraudGuard AI{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <h1>Batch CSV Screening</h1>
+  <p>Upload a CSV of transactions to score them in bulk, save them to history, and download the annotated CSV.</p>
+  <div class="cta" style="margin-top:18px">
+    <a href="/api/prediction/template" class="btn-ghost btn-sm">Download CSV Template</a>
+    <a href="/prediction" class="btn-ghost btn-sm">Single Transaction Check</a>
+  </div>
+</section>
+
+<div id="batchAlert" class="alert alert-error hidden"></div>
+
+<div class="card" style="margin-bottom: 24px;">
+  <h2 class="card-title">Upload Transaction CSV</h2>
+  <p class="muted" style="font-size:.9rem;margin-bottom:14px">
+    The CSV must include all 30 numeric columns (<code>Time</code>, <code>V1</code>&ndash;<code>V28</code>, <code>Amount</code>) with no missing values.
+  </p>
+
+  <form id="batchForm" class="toolbar">
+    <input type="file" id="batchFile" accept=".csv" class="input" style="max-width: 360px;" required />
+    <button type="submit" class="btn-primary" id="batchBtn">
+      <span id="batchBtnText">Run Batch Prediction</span>
+      <span id="batchSpinner" class="spinner hidden"></span>
+    </button>
+    <button type="button" class="btn-ghost hidden" id="downloadBatchBtn">Download Result CSV</button>
+  </form>
+
+  <div id="batchSummary" class="muted" style="margin-top: 8px;"></div>
+</div>
+
+<div class="card hidden" id="batchTableCard">
+  <h2 class="card-title">Batch Screening Preview (up to 50 rows)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Transaction ID</th><th>Amount ($)</th><th>Status</th><th>Probability</th><th>Confidence</th><th>Risk</th></tr>
+      </thead>
+      <tbody id="batchBody"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/batch.js"></script>
+{% endblock %}

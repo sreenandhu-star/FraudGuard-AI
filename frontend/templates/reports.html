@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Reports — FraudGuard AI{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <h1>Fraud Reports</h1>
+  <p>Generate and download PDF or CSV compliance reports.</p>
+</section>
+
+<div id="reportAlert" class="alert hidden"></div>
+
+<div class="card" style="margin-bottom: 24px;">
+  <h2 class="card-title">Generate New Report</h2>
+  <form id="reportForm" class="toolbar">
+    <select id="reportFormat">
+      <option value="pdf">PDF Summary Report</option>
+      <option value="csv">CSV Data Export</option>
+    </select>
+    <select id="reportDays">
+      <option value="">All Time</option>
+      <option value="7">Last 7 Days</option>
+      <option value="30">Last 30 Days</option>
+      <option value="90">Last 90 Days</option>
+    </select>
+    <button type="submit" class="btn-primary">Generate Report</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2 class="card-title">Generated Reports</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Filename</th><th>Format</th><th>Size</th><th>Created (UTC)</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="reportsBody">
+        <tr><td colspan="5" class="muted">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/reports.js"></script>
+{% endblock %}

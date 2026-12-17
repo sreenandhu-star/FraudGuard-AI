@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Check Transaction — FraudGuard AI{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <h1>Check Transaction</h1>
+  <p>Enter transaction features below to receive an immediate risk assessment, confidence score, and key contributing factors.</p>
+</section>
+
+<div id="modelWarning" class="alert alert-warning hidden"></div>
+<div id="predAlert" class="alert alert-error hidden"></div>
+
+<div id="singleResult" class="result-banner hidden" style="margin-bottom: 24px;"></div>
+
+<div class="card" style="margin-bottom: 24px;" id="inputCard">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+    <div>
+      <h2 class="card-title" style="margin-bottom:2px">Transaction Input Details</h2>
+      <p class="muted" style="font-size:.86rem;margin:0">All 30 features required by the trained model are shown below.</p>
+    </div>
+    <button type="button" class="btn-ghost btn-sm" id="loadSampleBtn">Fill Example Values</button>
+  </div>
+
+  <form id="singleForm">
+    <div id="primaryFeaturesGrid" class="grid-2" style="margin-bottom: 18px;"></div>
+
+    <details open style="margin-bottom: 18px;">
+      <summary style="cursor:pointer;font-weight:600;font-size:.9rem;color:var(--text-soft);margin-bottom:12px;">
+        PCA Transaction Features (V1 &ndash; V28)
+      </summary>
+      <div id="featuresGrid" class="features-grid">
+        <p class="muted">Loading model features...</p>
+      </div>
+    </details>
+
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button type="submit" class="btn-primary" id="predictBtn">
+        <span id="predictBtnText">ANALYZE TRANSACTION</span>
+        <span id="predictSpinner" class="spinner hidden"></span>
+      </button>
+      <button type="reset" class="btn-ghost">Clear</button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <details>
+    <summary style="cursor:pointer;font-weight:700;font-size:1rem;color:var(--text);">
+      Batch CSV Screening (Optional)
+    </summary>
+    <div style="margin-top: 16px;">
+      <p class="muted" style="font-size:.88rem;margin-bottom:12px">
+        Upload a CSV file containing the 30 model columns.
+        <a href="/api/prediction/template">Download CSV template</a>
+      </p>
+      <form id="batchForm" class="toolbar">
+        <input type="file" id="batchFile" accept=".csv" class="input" style="max-width: 340px;" required />
+        <button type="submit" class="btn-primary" id="batchBtn">Run Batch Prediction</button>
+        <button type="button" class="btn-ghost hidden" id="downloadBatchBtn">Download Result CSV</button>
+      </form>
+
+      <div id="batchSummary" class="muted" style="margin-bottom: 12px;"></div>
+      <div class="table-wrap hidden" id="batchTableWrap">
+        <table>
+          <thead>
+            <tr><th>Transaction ID</th><th>Amount</th><th>Status</th><th>Confidence</th><th>Risk</th></tr>
+          </thead>
+          <tbody id="batchBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/prediction.js"></script>
+{% endblock %}

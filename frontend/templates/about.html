@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}About — FraudGuard AI{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <h1>About FraudGuard AI</h1>
+  <p>Architecture, machine learning methodology, risk classification bands, and responsible AI practices.</p>
+</section>
+
+<div class="grid-2" style="margin-bottom: 24px;">
+  <div class="card">
+    <h2 class="card-title">System Overview</h2>
+    <p>
+      <strong>FraudGuard AI</strong> is an end-to-end early financial fraud detection platform combining a Python Flask
+      REST backend,
+      a SQLite transaction store, and a trained <code>scikit-learn</code> Multi-Layer Perceptron neural network
+      (<code>64 &rarr; 32</code> hidden layers,
+      ReLU activation, Adam optimizer) paired with a saved <code>StandardScaler</code>.
+    </p>
+    <p>
+      Every transaction is validated against the exact 30 dataset features (<code>Time</code>,
+      <code>V1&ndash;V28</code>, and <code>Amount</code>),
+      transformed without refitting, scored for fraud probability, and logged for history, alerts review, analytics, and
+      PDF/CSV reporting.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">3-Tier Risk Classification</h2>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="result-metric-box" style="border-left:4px solid var(--success);">
+        <strong>LOW Risk (&lt; 30%) &mdash; Legitimate</strong>
+        <p class="muted" style="margin:4px 0 0;font-size:.88rem;">Transaction aligns with normal learned patterns.</p>
+      </div>
+      <div class="result-metric-box" style="border-left:4px solid var(--warning);">
+        <strong>MEDIUM Risk (30% &ndash; 70%) &mdash; Suspicious</strong>
+        <p class="muted" style="margin:4px 0 0;font-size:.88rem;">Borderline or unusual activity; secondary verification
+          recommended.</p>
+      </div>
+      <div class="result-metric-box" style="border-left:4px solid var(--danger);">
+        <strong>HIGH Risk (&ge; 70%) &mdash; Fraudulent</strong>
+        <p class="muted" style="margin:4px 0 0;font-size:.88rem;">Strong fraud signal; hold or review in the Alerts
+          queue before approval.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <p>
+    For each screened transaction, FraudGuard AI computes local feature attribution by measuring how probability changes
+    when each input is moved
+    to the training scaler's baseline mean, alongside real spending and frequency checks from your database history.
+  </p>
+  <p class="muted" style="margin-bottom:0;">
+    <strong>Important:</strong> Model confidence reflects how strongly an input matches learned patterns and is not a
+    guarantee of ground-truth fraud.
+    Always combine automated risk scores with analyst review on flagged cases.
+  </p>
+</div>
+{% endblock %}

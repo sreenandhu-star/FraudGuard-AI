@@ -1,0 +1,66 @@
+@media (max-width: 1024px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 12px 18px; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 62px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 14px;
+    gap: 4px;
+    background: rgba(18, 18, 22, 0.98);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  .nav-links.open { display: flex; animation: slideDown .28s ease; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hamburger { display: block; }
+
+  main { padding: 24px 18px; }
+  .hero { padding: 68px 22px 54px; border-radius: 18px; }
+  .hero::before {
+    background-image: url("/static/images/hero-bg-mobile.jpg");
+    background-position: center top;
+    opacity: .52;
+  }
+  .hero h1 { font-size: 2rem; }
+  .hero .blob { filter: blur(45px); opacity: .30; }
+
+  .auth-card { padding: 26px 22px; }
+  .auth-card h2 { font-size: 1.5rem; }
+  .kpi-value, .stat p { font-size: 1.65rem; }
+  .card { padding: 20px; }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  table, .table { font-size: .82rem; }
+  table th, table td, .table th, .table td { padding: 10px 8px; }
+}
+
+@media (max-width: 480px) {
+  main { padding: 18px 14px; }
+  .hero { padding: 52px 18px 40px; }
+  .hero h1 { font-size: 1.7rem; }
+  .hero p { font-size: .95rem; }
+  .btn-primary, .btn-ghost, .btn-outline { padding: 10px 16px; font-size: .85rem; }
+  .grid-2, .grid-3, .grid-4, .kpi-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
